@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://cloud.nx.app/nx-cloud/static/schemas/workflow.schema.json
+# Built from what your GitHub Actions CI runs (.github/workflows/ci.yml).
+# Review the steps before merging.
+triggers:
+  pull-requests:
+    event: PR
+    branches: ['main']
+  pushes:
+    event: PUSH
+    branches: ['main']
+
+workflows:
+  main:
+    runs-on: linux-large-js
+    # Your GitHub Actions CI distributed tasks to 3 agents: these workers do the same.
+    # https://nx.dev/docs/reference/nx-cloud/ci-config#jobsjobworkers
+    workers: 3
+    env:
+      NODE_VERSION: '24'
+    steps:
+      # From .github/workflows/ci.yml (job main)
+      - name: 'Check formatting'
+        script: |
+          npx nx format:check
+      # From .github/workflows/ci.yml (job main)
+      - name: 'Run lint, test, build, typecheck, e2e'
+        script: |
+          npx nx run-many -t lint test build typecheck e2e
