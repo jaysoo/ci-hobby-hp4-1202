@@ -2,7 +2,9 @@
   "name": "@org/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "postinstall": "docker compose up -d"
+  },
   "private": true,
   "devDependencies": {
     "@eslint/js": "^10.0.1",
